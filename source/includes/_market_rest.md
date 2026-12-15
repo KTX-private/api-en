@@ -200,28 +200,40 @@ public class KtxApiExample {
         "chain_type": "Tron (TRC20)", // network
         "enable_withdraw": 1, // Allow withdraw [0: No | 1: Yes]
         "enable_deposit": 1, // Allow deposit [0: No | 1: Yes]
-        "original_decimals": 6 // decimal
+        "original_decimals": 6, // decimal
+        "deposit_min": "10", // Minimum deposit amount
+        "withdraw_min": "10", // Minimum withdraw amount
+        "withdraw_fee": "0.01" // Withdraw fee
       },
       {
         "coin_symbol": "eUSDT",
         "chain_type": "Ethereum (ERC20)",
         "enable_withdraw": 1,
         "enable_deposit": 1,
-        "original_decimals": 6
+        "original_decimals": 6,
+        "deposit_min": "10", 
+        "withdraw_min": "10", 
+        "withdraw_fee": "0.01" 
       },
       {
         "coin_symbol": "bUSDT",
         "chain_type": "BNB Smart Chain (BEP20)",
         "enable_withdraw": 1,
         "enable_deposit": 1,
-        "original_decimals": 18
+        "original_decimals": 18,
+        "deposit_min": "10",
+        "withdraw_min": "10",
+        "withdraw_fee": "0.01"
       },
       {
         "coin_symbol": "sUSDT",
         "chain_type": "Solana",
         "enable_withdraw": 1,
         "enable_deposit": 1,
-        "original_decimals": 6
+        "original_decimals": 6,
+        "deposit_min": "10",
+        "withdraw_min": "10",
+        "withdraw_fee": "0.01"
       }
     ]
   } 
@@ -298,27 +310,62 @@ public class KtxApiExample {
 > Response
 
 ```json
+// Spot type response
 [{
-	"feeMode": 0, // Fee mode [0: Unified fee rate]
-	"symbol": "BTC_USDT", // Trading pair
-	"takerFee": "0.002", // Taker fee rate
-	"minOrderSize": "0.00001", // Minimum order quantity
-	"mini": 0, // Mini contract flag [0: No | 1: Yes]
-	"quantityIncrement": "0.000001", // Minimum quantity increment (step size)
-	"profitSharing": "0", // Profit sharing ratio
-	"priceIncrement": "0.01", // Minimum price increment (tick size)
-	"active": 1, // Activation status [0: Disabled | 1: Enabled]
-	"maxOrderValue": "10000000000", // Maximum order value
-	"market": "spot", // Market type [spot: Spot | lpc: U-margined Contract | forecast: Forecast]
-	"followFundingRate": 0, // Follow funding rate flag [0: No | 1: Yes]
-	"makerFee": "0.001", // Maker fee rate
-	"quantityScale": 6, // Quantity precision (decimal places)
-	"priceScale": 2, // Price precision (decimal places)
-	"maxOrderSize": "10000", // Maximum order quantity
-	"fundingRateEx": "0", // Funding rate (extended field)
-	"id": 1, // ID
-	"time": "1781685210520", // Timestamp (milliseconds)
-	"minOrderValue": "10" // Minimum order value
+  "feeMode": 0, // Fee mode [0: Unified fee rate]
+  "symbol": "BTC_USDT", // Trading pair
+  "takerFee": "0.002", // Taker fee rate
+  "minOrderSize": "0.00001", // Minimum order quantity
+  "mini": 0, // Mini contract flag [0: No | 1: Yes]
+  "quantityIncrement": "0.000001", // Minimum quantity increment (step size)
+  "profitSharing": "0", // Profit sharing ratio
+  "priceIncrement": "0.01", // Minimum price increment (tick size)
+  "active": 1, // Activation status [0: Disabled | 1: Enabled]
+  "maxOrderValue": "10000000000", // Maximum order value
+  "market": "spot", // Market type [spot: Spot | lpc: U-margined Contract | forecast: Forecast]
+  "followFundingRate": 0, // Follow funding rate flag [0: No | 1: Yes]
+  "makerFee": "0.001", // Maker fee rate
+  "quantityScale": 6, // Quantity precision (decimal places)
+  "priceScale": 2, // Price precision (decimal places)
+  "maxOrderSize": "10000", // Maximum order quantity
+  "fundingRateEx": "0", // Funding rate (extended field)
+  "id": 1, // ID
+  "time": "1781685210520", // Timestamp (milliseconds)
+  "minOrderValue": "10" // Minimum order value
+}]
+
+// Contract type response
+[{
+  "feeMode": 0, // Fee mode [0: Unified fee rate]
+  "symbol": "BTC_USDT_SWAP", // Trading pair
+  "markMethod": "Fair Price", // Mark price calculation method
+  "markPrice": "45054.9", // Mark price
+  "followFundingRate": 0, // Follow funding rate flag [0: No | 1: Yes]
+  "makerFee": "0.0004", // Maker fee rate
+  "quoteInterest": "0.0006", // Quote currency interest rate
+  "quantityScale": 6, // Quantity precision (decimal places)
+  "priceScale": 1, // Price precision (decimal places)
+  "fundingRateEx": "0", // Funding rate (extended field)
+  "id": 24, // ID
+  "baseInterest": "0.0003", // Base currency interest rate
+  "fundingRate": "0.0001", // Funding rate of the current settlement cycle
+  "predictedFundingRate": "0.0001", // Predicted funding rate
+  "prevFundingTime": "1796457600000", // Previous settlement timestamp (milliseconds)
+  "nextFundingTime": "1796486400000", // Next settlement timestamp (milliseconds). Funding rate settlement period (ms) = nextFundingTime - prevFundingTime
+  "takerFee": "0.0006", // Taker fee rate
+  "minOrderSize": "0.002", // Minimum order quantity
+  "mini": 1, // Mini contract flag [0: No | 1: Yes]
+  "quantityIncrement": "0.000001", // Minimum quantity increment (step size)
+  "profitSharing": "0.2", // Profit sharing ratio
+  "priceIncrement": "0.1", // Minimum price increment (tick size)
+  "active": 1, // Activation status [0: Disabled | 1: Enabled]
+  "maxOrderValue": "10000000", // Maximum order value
+  "market": "lpc", // Market type [spot: Spot | lpc: U-margined Contract | forecast: Forecast]
+  "maxOrderSize": "10000000", // Maximum order quantity
+  "time": "1796461409844", // Timestamp (milliseconds)
+  "minOrderValue": "0.0001", // Minimum order value
+  "fundingRateLower":"0.001875", // Funding rate lower limit
+  "fundingRateUpper":"0.001875", // Funding rate upper limit
 }]
 ```
 
@@ -337,6 +384,90 @@ public class KtxApiExample {
 * Data source
 
 Cache
+
+## Get Funding Rate History
+
+
+> Request
+
+```javascript
+let request = require("request");
+const endPoint = 'https://api.ktx.com/api';
+const url = `${endPoint}/v1/products/fundingRateList?symbol=BTC_USDT_SWAP`
+request.get(url,
+        function optionalCallback(err, httpResponse, body) {
+          if (err) {
+            return console.error('failed:', err);
+          }
+
+          console.log(body)
+
+        });
+```
+
+```python
+import requests
+
+END_POINT = 'https://api.ktx.com/api';
+
+def do_request():
+    path = '/v1/products/fundingRateList?symbol=BTC_USDT_SWAP'
+    resp = requests.get(END_POINT + path)
+    print(resp.text)
+  
+if __name__ == '__main__':
+    do_request()
+```
+
+```java
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class KtxApiExample {
+    static final String ENDPOINT = "https://api.ktx.com/api";
+
+    public static void main(String[] args) throws Exception {
+        String path = "/v1/products/fundingRateList?symbol=BTC_USDT_SWAP";
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(ENDPOINT + path))
+                .GET()
+                .build();
+        HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+    }
+}
+```
+
+> Response
+
+```json
+// Funding rate history (sorted by settlement time in descending order, up to the most recent 90 settlement cycles)
+[{
+  "markPrice": "50589", // Mark price at settlement of the cycle
+  "predictedFundingRate": "0.0001", // Predicted funding rate
+  "nextFundingTime": "1796400000000", // Next settlement timestamp (milliseconds)
+  "fundingTime": "1796371200000", // Settlement timestamp of this cycle (milliseconds)
+  "fundingRate": "0.0001" // Actual settled funding rate of this cycle
+},
+...
+]
+```
+
+**Get Funding Rate History**
+
+* Request method GET
+* Request path /v1/products/fundingRateList
+* Request parameters
+
+
+| Parameter name | Parameter type | Whether to pass it? | Description |
+|----------------|----------------|---------------------|-------------|
+| symbol         | string         | Yes                 | Contract trading pair code, such as BTC_USDT_SWAP, ETH_USDT_SWAP |
+
+* Returns the funding rate history of the most recent 90 settlement cycles for the contract trading pair, sorted by fundingTime in descending order.
 
 
 ## Get Leverage and Margin Tiers Info

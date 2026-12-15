@@ -321,9 +321,10 @@ public class KtxWsExample {
 {
 "stream": "spot.BTC_USDT.order_book.20",
 "data": {
+    "s": 1, // mean all data in first message
     "i": 1027024, // update id
-      "t": "1644558642100", // update time
-      "b": [// Buy the market
+    "t": "1644558642100", // update time
+    "b": [// Buy the market
       [
         "46125.7", // The commission price
         "0.079045" // quantity
@@ -338,7 +339,7 @@ public class KtxWsExample {
       ]
       ...
     ],
-      "a": [// Selling the disk
+    "a": [// Selling the disk
       [
         "46125.7", // The commission price
         "0.079045" // quantity
@@ -397,14 +398,19 @@ public class KtxWsExample {
 ```json
 {
 "stream": "spot.BTC_USDT.trades",
-"data":  {
-    "i": 17122255, // Transaction ID
-      "p": "46125.7", // The transaction price
-      "q": "0.079045", // Transaction volume
-      "s": 1, // Taker direction [1: Buy | -1: Sell]
-      "t": "1628738748319" // Transaction time
-  },
-...
+  "data": {
+    "s": 1, // mean all data in first message
+    "e": [
+      {
+        "i": 17122255, // Transaction ID
+        "p": "46125.7", // The transaction price
+        "q": "0.079045", // Transaction volume
+        "s": 1, // Taker direction [1: Buy | -1: Sell]
+        "t": "1628738748319" // Transaction time
+      },
+    ]
+  }
+  ...
 }
 ```
 
@@ -442,31 +448,32 @@ public class KtxWsExample {
 {
 "stream": "spot.BTC_USDT.candles.1m",
 "data": {
-"t":60000, // Time period
-"e":[
-      [
-        "1644224940000", // start time
-        "10190.53", // Opening price
-        "10192.5", // The highest price
-        "9806.82", // Minimum price
-        "10127.37", // Close price
-        "0.834", // Trading volume
-        "8370.40506", // transaction value
-        "1", // The ID of the first transaction
-        278 // Total transactions in the interval
-      ],
-      [
-        "1644224940000",
-        "10190.53",
-        "10192.5",
-        "9806.82",
-        "10127.37",
-        "0.834",
-        "8370.40506",
-        "1",
-        278
+  "t":60000, // Time period
+  "s": 1, // mean all data in first message
+  "e":[
+        [
+          "1644224940000", // start time
+          "10190.53", // Opening price
+          "10192.5", // The highest price
+          "9806.82", // Minimum price
+          "10127.37", // Close price
+          "0.834", // Trading volume
+          "8370.40506", // transaction value
+          "1", // The ID of the first transaction
+          278 // Total transactions in the interval
+        ],
+        [
+          "1644224940000",
+          "10190.53",
+          "10192.5",
+          "9806.82",
+          "10127.37",
+          "0.834",
+          "8370.40506",
+          "1",
+          278
+        ]
       ]
-    ]
   }
 }
 ```

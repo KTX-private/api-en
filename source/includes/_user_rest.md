@@ -290,6 +290,7 @@ public class KtxApiExample {
     "chain_type":"Solana", // network
     "general_name": "USDT" ,// asset name
     "memo":"" ,// memo
+    "deposit_min":"1", // min deposit 
     "mx_uid": "de4a8cdc-6be5-3253-9f34-d2c61a89286f"
   }
 ]
@@ -466,6 +467,464 @@ public class KtxApiExample {
 | withdraw_id    | string | No                  | User defined ID                                                                                                                                        |
 
 
+## Get Deposit History
+
+
+> Request
+
+```javascript
+let CryptoJS = require("crypto-js");
+let request = require("request");
+
+const endpoints = 'https://api.ktx.com'
+const apiKey = "YOUR_API_KEY";
+const secretKey = "YOUR_SECRET_KEY";
+
+const param = {
+    coin:"eUSDT",
+    asset:"USDT"
+}
+
+let bodyStr = JSON.stringify(param);
+const expireTime = Date.now()+5000;
+const sign = CryptoJS.HmacSHA256(''+ expireTime + bodyStr, secretKey).toString();
+const url = `${endpoints}/api/v1/tf/tx/deposit/hisrec`;
+
+request.post({
+        url:url,
+        body:param,
+        json:true,
+        headers: {
+            'Content-Type': 'application/json',
+            'api-key': apiKey,
+            'api-sign': sign,
+            'api-expire-time':expireTime 
+        },
+    },
+
+    function optionalCallback(err, httpResponse, body) {
+        if (err) {
+            return console.error('request failed:', err);
+        }
+        console.log(body)
+
+    });
+```
+
+```python
+import hashlib
+import hmac
+import requests
+import json
+import time
+
+END_POINT = 'https://api.ktx.com'
+API_KEY = 'YOUR_API_KEY'
+SECRET_KEY = 'YOUR_SECRET_KEY'
+
+def do_request():
+
+    param = {
+        'coin':'eUSDT',
+        'asset':'USDT'
+    }
+    body_str = json.dumps(param)
+    expire_time = str(int(time.time() * 1000) + 5000)
+    sign = hmac.new(SECRET_KEY.encode("utf-8"), ('' + expire_time + body_str).encode("utf-8"), hashlib.sha256).hexdigest()
+    path = '/api/v1/tf/tx/deposit/hisrec'
+    headers = {
+        'Content-Type': 'application/json',
+        'api-key': API_KEY,
+        'api-sign': sign,
+        'api-expire-time':expire_time 
+    }
+    resp = requests.post(END_POINT + path, json=param, headers=headers)
+    print(resp.text)
+
+
+if __name__ == '__main__':
+    do_request()
+```
+
+```java
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class KtxApiExample {
+    static final String ENDPOINT = "https://api.ktx.com";
+    static final String API_KEY = "YOUR_API_KEY";
+    static final String SECRET_KEY = "YOUR_SECRET_KEY";
+
+    public static void main(String[] args) throws Exception {
+        String path = "/api/v1/tf/tx/deposit/hisrec";
+        String bodyStr = "{\"coin\":\"eUSDT\",\"asset\":\"USDT\"}";
+        long expireTime = System.currentTimeMillis() + 5000;
+        String sign = hmacSha256("" + expireTime + bodyStr, SECRET_KEY);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(ENDPOINT + path))
+                .header("Content-Type", "application/json")
+                .header("api-key", API_KEY)
+                .header("api-sign", sign)
+                .header("api-expire-time", String.valueOf(expireTime))
+                .POST(HttpRequest.BodyPublishers.ofString(bodyStr))
+                .build();
+        HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+    }
+
+    static String hmacSha256(String data, String secret) throws Exception {
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(secret.getBytes(), "HmacSHA256"));
+        byte[] hash = mac.doFinal(data.getBytes());
+        StringBuilder hex = new StringBuilder();
+        for (byte b : hash) hex.append(String.format("%02x", b));
+        return hex.toString();
+    }
+}
+```
+
+> Response
+
+```json
+[
+  {
+    "id": "10086", // Record ID
+    "amount": "100.00000000", // Deposit amount
+    "coin": "USDT", // Coin name
+    "network": "TRC20", // Chain type, empty string if not found
+    "status": 1, // Status [0: Pending | 1: Success | 2: Failed]
+    "address": "TXXXXXXXXXXXXXXXXXXXXXXXXXXXXXXX", // Deposit address
+    "addressTag": "", // Tag / memo
+    "txId": "0xabc...", // Transaction hash
+    "insertTime": 1733481600000, // Creation timestamp (ms)
+    "completeTime": 1733481900000, // Completion timestamp (ms), returned only on success, otherwise 0
+    "asset": "USDT" // Asset name
+  }
+]
+```
+
+**Get Deposit History**
+
+* Request method POST
+* Request path /api/v1/tf/tx/deposit/hisrec
+* Permissions: View
+* Request parameters
+
+
+| Parameter name | Parameter type | Whether to pass it? | Description |
+|----------------|----------------|---------------------|-------------|
+| coin           | string         | No                  | Coin name, such as eUSDT |
+| asset          | string         | No                  | Asset name, such as USDT |
+| txId           | string         | No                  | Transaction hash, exact match by tx_id |
+
+
+## Get Withdraw History
+
+
+> Request
+
+```javascript
+let CryptoJS = require("crypto-js");
+let request = require("request");
+
+const endpoints = 'https://api.ktx.com'
+const apiKey = "YOUR_API_KEY";
+const secretKey = "YOUR_SECRET_KEY";
+
+const param = {
+    coin:"eUSDT",
+    asset:"USDT"
+}
+
+let bodyStr = JSON.stringify(param);
+const expireTime = Date.now()+5000;
+const sign = CryptoJS.HmacSHA256(''+ expireTime + bodyStr, secretKey).toString();
+const url = `${endpoints}/api/v1/tf/tx/withdraw/hisrec`;
+
+request.post({
+        url:url,
+        body:param,
+        json:true,
+        headers: {
+            'Content-Type': 'application/json',
+            'api-key': apiKey,
+            'api-sign': sign,
+            'api-expire-time':expireTime 
+        },
+    },
+
+    function optionalCallback(err, httpResponse, body) {
+        if (err) {
+            return console.error('request failed:', err);
+        }
+        console.log(body)
+
+    });
+```
+
+```python
+import hashlib
+import hmac
+import requests
+import json
+import time
+
+END_POINT = 'https://api.ktx.com'
+API_KEY = 'YOUR_API_KEY'
+SECRET_KEY = 'YOUR_SECRET_KEY'
+
+def do_request():
+
+    param = {
+        'coin':'eUSDT',
+        'asset':'USDT'
+    }
+    body_str = json.dumps(param)
+    expire_time = str(int(time.time() * 1000) + 5000)
+    sign = hmac.new(SECRET_KEY.encode("utf-8"), ('' + expire_time + body_str).encode("utf-8"), hashlib.sha256).hexdigest()
+    path = '/api/v1/tf/tx/withdraw/hisrec'
+    headers = {
+        'Content-Type': 'application/json',
+        'api-key': API_KEY,
+        'api-sign': sign,
+        'api-expire-time':expire_time 
+    }
+    resp = requests.post(END_POINT + path, json=param, headers=headers)
+    print(resp.text)
+
+
+if __name__ == '__main__':
+    do_request()
+```
+
+```java
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class KtxApiExample {
+    static final String ENDPOINT = "https://api.ktx.com";
+    static final String API_KEY = "YOUR_API_KEY";
+    static final String SECRET_KEY = "YOUR_SECRET_KEY";
+
+    public static void main(String[] args) throws Exception {
+        String path = "/api/v1/tf/tx/withdraw/hisrec";
+        String bodyStr = "{\"coin\":\"eUSDT\",\"asset\":\"USDT\"}";
+        long expireTime = System.currentTimeMillis() + 5000;
+        String sign = hmacSha256("" + expireTime + bodyStr, SECRET_KEY);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(ENDPOINT + path))
+                .header("Content-Type", "application/json")
+                .header("api-key", API_KEY)
+                .header("api-sign", sign)
+                .header("api-expire-time", String.valueOf(expireTime))
+                .POST(HttpRequest.BodyPublishers.ofString(bodyStr))
+                .build();
+        HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+    }
+
+    static String hmacSha256(String data, String secret) throws Exception {
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(secret.getBytes(), "HmacSHA256"));
+        byte[] hash = mac.doFinal(data.getBytes());
+        StringBuilder hex = new StringBuilder();
+        for (byte b : hash) hex.append(String.format("%02x", b));
+        return hex.toString();
+    }
+}
+```
+
+> Response
+
+```json
+[
+  {
+    "withdraw_id": "uuid-xxx", // User-defined withdraw ID
+    "id": "20250", // Withdraw record ID
+    "amount": "50.00000000", // Withdraw amount
+    "coin": "USDT", // Coin name
+    "network": "ERC20", // Chain type
+    "status": 1, // Status [0: Pending | 1: Success | 2: Failed]
+    "address": "0x1234...", // Withdraw address
+    "memo": "", // Tag / memo
+    "txId": "0xdef...", // Transaction hash
+    "fee": 1, // Fee
+    "applyTime": 1733481600000, // Application timestamp (ms)
+    "completeTime": 1733482200000, // Completion timestamp (ms), returned only on success, otherwise 0
+    "asset": "USDT" // Asset name
+  }
+]
+```
+
+**Get Withdraw History**
+
+* Request method POST
+* Request path /api/v1/tf/tx/withdraw/hisrec
+* Permissions: View
+* Request parameters
+
+
+| Parameter name | Parameter type | Whether to pass it? | Description |
+|----------------|----------------|---------------------|-------------|
+| coin           | string         | No                  | Coin name, such as eUSDT |
+| asset          | string         | No                  | Asset name, such as USDT |
+| txId           | string         | No                  | Transaction hash, exact match by tx_id |
+| withdraw_id    | string         | No                  | User-defined withdraw ID |
+
+
+## Get Daily Withdraw Limit
+
+
+> Request
+
+```javascript
+let CryptoJS = require("crypto-js");
+let request = require("request");
+
+const endpoints = 'https://api.ktx.com'
+const apiKey = "YOUR_API_KEY";
+const secretKey = "YOUR_SECRET_KEY";
+
+const param = {
+    coin_symbol:"USDT"
+}
+
+let bodyStr = JSON.stringify(param);
+const expireTime = Date.now()+5000;
+const sign = CryptoJS.HmacSHA256(''+ expireTime + bodyStr, secretKey).toString();
+const url = `${endpoints}/api/v1/tf/tx/withdrawLimit`;
+
+request.post({
+        url:url,
+        body:param,
+        json:true,
+        headers: {
+            'Content-Type': 'application/json',
+            'api-key': apiKey,
+            'api-sign': sign,
+            'api-expire-time':expireTime 
+        },
+    },
+
+    function optionalCallback(err, httpResponse, body) {
+        if (err) {
+            return console.error('request failed:', err);
+        }
+        console.log(body)
+
+    });
+```
+
+```python
+import hashlib
+import hmac
+import requests
+import json
+import time
+
+END_POINT = 'https://api.ktx.com'
+API_KEY = 'YOUR_API_KEY'
+SECRET_KEY = 'YOUR_SECRET_KEY'
+
+def do_request():
+
+    param = {
+        'coin_symbol':'USDT'
+    }
+    body_str = json.dumps(param)
+    expire_time = str(int(time.time() * 1000) + 5000)
+    sign = hmac.new(SECRET_KEY.encode("utf-8"), ('' + expire_time + body_str).encode("utf-8"), hashlib.sha256).hexdigest()
+    path = '/api/v1/tf/tx/withdrawLimit'
+    headers = {
+        'Content-Type': 'application/json',
+        'api-key': API_KEY,
+        'api-sign': sign,
+        'api-expire-time':expire_time 
+    }
+    resp = requests.post(END_POINT + path, json=param, headers=headers)
+    print(resp.text)
+
+
+if __name__ == '__main__':
+    do_request()
+```
+
+```java
+import javax.crypto.Mac;
+import javax.crypto.spec.SecretKeySpec;
+import java.net.URI;
+import java.net.http.HttpClient;
+import java.net.http.HttpRequest;
+import java.net.http.HttpResponse;
+
+public class KtxApiExample {
+    static final String ENDPOINT = "https://api.ktx.com";
+    static final String API_KEY = "YOUR_API_KEY";
+    static final String SECRET_KEY = "YOUR_SECRET_KEY";
+
+    public static void main(String[] args) throws Exception {
+        String path = "/api/v1/tf/tx/withdrawLimit";
+        String bodyStr = "{\"coin_symbol\":\"USDT\"}";
+        long expireTime = System.currentTimeMillis() + 5000;
+        String sign = hmacSha256("" + expireTime + bodyStr, SECRET_KEY);
+
+        HttpRequest request = HttpRequest.newBuilder()
+                .uri(URI.create(ENDPOINT + path))
+                .header("Content-Type", "application/json")
+                .header("api-key", API_KEY)
+                .header("api-sign", sign)
+                .header("api-expire-time", String.valueOf(expireTime))
+                .POST(HttpRequest.BodyPublishers.ofString(bodyStr))
+                .build();
+        HttpResponse<String> response = HttpClient.newHttpClient()
+                .send(request, HttpResponse.BodyHandlers.ofString());
+        System.out.println(response.body());
+    }
+
+    static String hmacSha256(String data, String secret) throws Exception {
+        Mac mac = Mac.getInstance("HmacSHA256");
+        mac.init(new SecretKeySpec(secret.getBytes(), "HmacSHA256"));
+        byte[] hash = mac.doFinal(data.getBytes());
+        StringBuilder hex = new StringBuilder();
+        for (byte b : hash) hex.append(String.format("%02x", b));
+        return hex.toString();
+    }
+}
+```
+
+> Response
+
+```json
+{
+  "coin_symbol": "USDT", // Limit quote currency
+  "limit": 1000000, // Total daily withdraw limit
+  "used": 25000.5 // Used amount of the day
+}
+```
+
+**Get Daily Withdraw Limit**
+
+* Request method POST
+* Request path /api/v1/tf/tx/withdrawLimit
+* Permissions: View
+* Request parameters
+
+
+| Parameter name | Parameter type | Whether to pass it? | Description |
+|----------------|----------------|---------------------|-------------|
+| coin_symbol    | string         | No                  | Quote currency of the returned limit. Omitted or BTC returns values denominated in BTC; for other coins, limit/used are converted from BTC at the BTC-to-that-coin rate, and coin_symbol echoes that coin. |
 ## Get Main Account Asset
 
 
@@ -1334,7 +1793,7 @@ public class KtxApiExample {
   "status": "accepted", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
   "executedQty": "0", // executed quantity
   "profit": "0", // return
-  "origin":0, // Origin [when origin=-1, this order is a liquidation order]
+  "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
   "brokerId":0, // broker id
   "update_id":'1125899907137993336', // update id
   "executedCost": "0", // The transaction value has
@@ -1377,6 +1836,20 @@ public class KtxApiExample {
 | tpo_trigger_value         | decimal | No                        | open position  take profit price                                                                                                                                                                                                                                                                                                                                                                                           |
 | slo_trigger_value         | decimal | No                        | open position  stop loss price                                                                                                                                                                                                                                                                                                                                                                                             |
 
+* Note on order quantity
+
+quantity has a consistent meaning across the Create Order, Order Details, and Active Orders (open delegates) interfaces: it always represents the **base-asset quantity**. This platform has no "contract/lot" concept; for example, `quantity = 0.0123` means 0.0123 BTC.
+
+When placing an order, quantity must satisfy two independent constraints at the same time:
+
+- It must be an integer multiple of `quantityIncrement`. `quantityIncrement` is returned per trading pair — see the contract/product info interface.
+- The order value must not be lower than `minOrderValue` (denominated in the quote currency). When ordering by coin quantity, the equivalent requirement is `quantity × price ≥ minOrderValue`.
+
+The actual minimum orderable quantity is the stricter of the two constraints above. For example, with `quantityIncrement = 0.0001` and a price of 60,000 USDT, one step equals 6 USDT, so `minOrderValue` does not take effect and the minimum order quantity is 0.0001; if the step is smaller or the price is lower, `minOrderValue` takes effect first.
+
+If ordering by amount: the amount passed must not be lower than `minOrderValue`; the system converts it into a quantity based on the execution price and aligns it to `quantityIncrement`.
+
+> These constraints are validated only when placing an order. The quantity returned by query interfaces is the actual quantity of the order.
 > Delegate object
 > It contains up to 20 transactions entrusted
 > If there are more than 20 transactions in the delegation, then the object only contains the last 20 transactions. Please obtain other transactions through the fills interface.
@@ -1519,7 +1992,7 @@ public class KtxApiExample {
   "status": "Filled", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
   "executedQty": "0.01", // Executed quantity
   "profit": "0", // return
-  "origin":0, // Origin [when origin=-1, this order is a liquidation order]
+  "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
   "markPrice": "10000", // When origin=-1, represents the mark price at the time of liquidation
   "brokerId":0, // broker id
   "update_id":'1125899907137993336', // update id
@@ -1704,7 +2177,7 @@ public class KtxApiExample {
     "status": "Filled", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
     "executedQty": "0.01", // Executed quantity
     "profit": "0", // return
-    "origin":0, // Origin [when origin=-1, this order is a liquidation order]
+    "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
     "markPrice": "10000", // When origin=-1, represents the mark price at the time of liquidation
     "brokerId":0, // broker id
     "update_id":'1125899907137993336', // update id
@@ -1898,25 +2371,25 @@ public class KtxApiExample {
     "clientOrderId": "", // Client Order ID
     "createTime": "1733390630904", // Creation time
     "product": "BTC_USDT_SWAP", // Trading pair code
-  "type": "limit", // Order type [limit: Limit | market: Market | take-profit: Take profit | stop: Stop | take-profit-limit: Take profit limit | stop-limit: Stop limit]
-  "side": "buy", // Trading direction [buy: Buy | sell: Sell]
-  "quantity": "0.01", // Quantity
-  "stf": "disabled", // Self-trading prevention [0: disabled Disable self-trade prevention | 1: dc Decrease and Cancel | 2: co Cancel Oldest | 3: cn Cancel Newest | 4: cb Cancel Both]
-  "price": "10300", // The commission price
-  "timeInforce": "gtc", // Time in force [gtc: Good till cancel | ioc: Immediate or cancel | fok: Fill or kill]
-  "mini":"false", // Is mini contract [true: Yes | false: No]
-  "cancelAfter": 0, // Cancel after N seconds [>0: Cancel after N seconds | 0: Never auto-cancel]
-  "postOnly": false, // Post only [true: Yes | false: No]
-  "positionMerge": "long", // Position merge mode [long: Merge long | short: Merge short | none: Split]
-  "positionId": 0, // Submitted position id
-  "marginMethod": "cross", // Margin mode [isolate: Isolated | cross: Cross]
-  "close": false, // Is close position [true: Close | false: Open]
-  "leverage": 0, // Leverage multiple
-  "action": "unknown", // Position behavior [unknown: Unknown | increase_long: Open Long | reduce_long: Close Long | increase_short: Open Short | reduce_short: Close Short]
-  "status": "accepted", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
+    "type": "limit", // Order type [limit: Limit | market: Market | take-profit: Take profit | stop: Stop | take-profit-limit: Take profit limit | stop-limit: Stop limit]
+    "side": "buy", // Trading direction [buy: Buy | sell: Sell]
+    "quantity": "0.01", // Quantity
+    "stf": "disabled", // Self-trading prevention [0: disabled Disable self-trade prevention | 1: dc Decrease and Cancel | 2: co Cancel Oldest | 3: cn Cancel Newest | 4: cb Cancel Both]
+    "price": "10300", // The commission price
+    "timeInforce": "gtc", // Time in force [gtc: Good till cancel | ioc: Immediate or cancel | fok: Fill or kill]
+    "mini":"false", // Is mini contract [true: Yes | false: No]
+    "cancelAfter": 0, // Cancel after N seconds [>0: Cancel after N seconds | 0: Never auto-cancel]
+    "postOnly": false, // Post only [true: Yes | false: No]
+    "positionMerge": "long", // Position merge mode [long: Merge long | short: Merge short | none: Split]
+    "positionId": 0, // Submitted position id
+    "marginMethod": "cross", // Margin mode [isolate: Isolated | cross: Cross]
+    "close": false, // Is close position [true: Close | false: Open]
+    "leverage": 0, // Leverage multiple
+    "action": "unknown", // Position behavior [unknown: Unknown | increase_long: Open Long | reduce_long: Close Long | increase_short: Open Short | reduce_short: Close Short]
+    "status": "accepted", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
     "executedQty": "0", // executed quantity
     "profit": "0", // return
-    "origin":0, // Origin [when origin=-1, this order is a liquidation order]
+    "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
     "brokerId":0, // broker id
     "update_id":'1125899907137993336', // update id
     "executedCost": "0", // The transaction value has
