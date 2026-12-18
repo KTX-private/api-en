@@ -1793,7 +1793,7 @@ public class KtxApiExample {
   "status": "accepted", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
   "executedQty": "0", // executed quantity
   "profit": "0", // return
-  "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
+  "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2 this order is a ADL]
   "brokerId":0, // broker id
   "update_id":'1125899907137993336', // update id
   "executedCost": "0", // The transaction value has
@@ -1992,7 +1992,7 @@ public class KtxApiExample {
   "status": "Filled", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
   "executedQty": "0.01", // Executed quantity
   "profit": "0", // return
-  "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
+  "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2 this order is a ADL]
   "markPrice": "10000", // When origin=-1, represents the mark price at the time of liquidation
   "brokerId":0, // broker id
   "update_id":'1125899907137993336', // update id
@@ -2177,7 +2177,7 @@ public class KtxApiExample {
     "status": "Filled", // Order status [accepted: Accepted | partial-filled: Partial Filled | filled: Filled | cancelled: Cancelled | rejected: Rejected | partially-cancelled: Partially Cancelled]
     "executedQty": "0.01", // Executed quantity
     "profit": "0", // return
-    "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2, this order is a normal order | when origin=1, this order is a ADL]
+    "origin":0, // Origin [when origin=-1, this order is a liquidation order | when origin=-2 this order is a ADL]
     "markPrice": "10000", // When origin=-1, represents the mark price at the time of liquidation
     "brokerId":0, // broker id
     "update_id":'1125899907137993336', // update id
